@@ -41,9 +41,18 @@ enum TitleSplitter {
         }
         while groups.count > 4 {
             // The two neighbours that are shortest together become one line.
-            let pairs = (0..<(groups.count - 1)).map { groups[$0].count + groups[$0 + 1].count }
-            let at = pairs.indices.min { pairs[$0] < pairs[$1] } ?? 0
-            let second = groups.remove(at: at + 1)
+            var at: Int = 0
+            var shortest: Int = Int.max
+            for i in 0..<(groups.count - 1) {
+                let a: Int = groups[i].count
+                let b: Int = groups[i + 1].count
+                let total: Int = a + b
+                if total < shortest {
+                    shortest = total
+                    at = i
+                }
+            }
+            let second: String = groups.remove(at: at + 1)
             groups[at] += " " + second
         }
         return groups

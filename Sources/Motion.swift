@@ -283,8 +283,15 @@ struct WordFlow: Layout {
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = lines(proposal.width ?? 600, subviews)
-        let height = rows.reduce(0) { $0 + $1.height } + lineSpacing * CGFloat(max(rows.count - 1, 0))
-        return CGSize(width: rows.map { $0.width }.max() ?? 0, height: height)
+        var stacked: CGFloat = 0
+        var widest: CGFloat = 0
+        for row in rows {
+            stacked += row.height
+            widest = max(widest, row.width)
+        }
+        let gaps: CGFloat = CGFloat(max(rows.count - 1, 0))
+        let height: CGFloat = stacked + lineSpacing * gaps
+        return CGSize(width: widest, height: height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {

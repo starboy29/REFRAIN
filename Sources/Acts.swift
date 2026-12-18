@@ -321,7 +321,12 @@ extension WallPainter {
         for number in 0..<2 {
             let seed: Int = mark.place * 5 + number
             // A drop only hangs where the letter reaches the line.
-            let tries: [Double] = (0..<6).map { half * 2 * (0.12 + 0.76 * chance(seed, 50 + $0)) }
+            var tries: [Double] = []
+            for k in 0..<6 {
+                let roll: Double = chance(seed, 50 + k)
+                let along: Double = 0.12 + 0.76 * roll
+                tries.append(half * 2 * along)
+            }
             guard let x = tries.first(where: { path.contains(CGPoint(x: $0, y: -height * 0.05)) }) else { continue }
             let flow: Double = age / (1.5 + chance(seed, 60)) - chance(seed, 61) * 0.5
             guard flow > 0 else { continue }
