@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Refrain</string>
+    <key>CFBundleDisplayName</key><string>Refrain</string>
+    <key>CFBundleIdentifier</key><string>io.github.starboy29.refrain</string>
+    <key>CFBundleExecutable</key><string>Refrain</string>
+    <key>CFBundleIconFile</key><string>Refrain</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>2.0</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>LSMinimumSystemVersion</key><string>14.2</string>
+    <key>LSUIElement</key><true/>
+    <key>NSAppleEventsUsageDescription</key><string>Refrain shows and controls what is playing in Spotify and Apple Music.</string>
+    <key>NSAudioCaptureUsageDescription</key><string>Refrain uses sound for the equaliser and to move the lock screen with your music. Nothing is recorded.</string>
+</dict>
+</plist>

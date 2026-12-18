@@ -1,0 +1,33 @@
+name: Release
+
+# Push a tag such as v2.1 and this builds Refrain and publishes it as a GitHub release.
+# Running copies of Refrain then offer the update.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put the tag's version number into the app
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" Info.plist
+
+      - name: Build
+        run: bash build.sh
+
+      - name: Zip
+        run: ditto -c -k --keepParent Refrain.app Refrain.zip
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" Refrain.zip --title "Refrain $GITHUB_REF_NAME" --generate-notes

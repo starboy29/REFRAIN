@@ -1,0 +1,12 @@
+# Built app and logs
+Refrain.app/
+Refrain.zip
+build.log
+
+# Old copies and scratch folders
+_to_delete/
+_backup*/
+
+# macOS
+.DS_Store
+performance.txt
