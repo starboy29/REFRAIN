@@ -24,10 +24,43 @@ jobs:
       - name: Build
         run: bash build.sh
 
-      - name: Zip
+      - name: Zip for the updater
         run: ditto -c -k --keepParent Refrain.app Refrain.zip
+
+      - name: Disk image for first-time installs
+        run: |
+          mkdir dmg
+          cp -R Refrain.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Refrain -srcfolder dmg -ov -format UDZO Refrain.dmg
+
+      - name: Write the release notes
+        run: |
+          cat > notes.md <<'EOF'
+          ## Refrain __TAG__
+
+          Lyrics that move: a notch app and lock-screen player for Mac.
+
+          ### Install
+          1. Download **Refrain.dmg** below and open it.
+          2. Drag **Refrain** onto **Applications**, then open it.
+          3. Follow the welcome steps. Everything is optional.
+
+          Needs **macOS 14.2 or later** on an **Apple silicon** Mac.
+
+          ### First launch
+          macOS asks once because the app is not signed with a paid Apple Developer ID. Open **System Settings, Privacy & Security**, scroll to the message about Refrain and choose **Open Anyway**.
+
+          ### Updating
+          Copies of Refrain check for new releases by themselves. When one is ready, an **Update** button appears in the notch.
+
+          ### Files
+          - **Refrain.dmg** is the installer for new users.
+          - **Refrain.zip** is what the in-app updater downloads. You don't need it.
+          EOF
+          sed -i '' "s/__TAG__/$GITHUB_REF_NAME/" notes.md
 
       - name: Publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" Refrain.zip --title "Refrain $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" Refrain.dmg Refrain.zip --title "Refrain $GITHUB_REF_NAME" --notes-file notes.md

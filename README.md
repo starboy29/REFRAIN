@@ -59,8 +59,8 @@ The top right of the open notch also shows your Focus, the weather for a city yo
 
 Requires **macOS 14.2 or later**. The downloads are built for Apple silicon. On a Mac without a notch, Refrain draws the same shape at the top centre of the screen.
 
-1. Download `Refrain.zip` from the [latest release](../../releases/latest) and unzip it.
-2. Move **Refrain** to your **Applications** folder, then open it.
+1. Download `Refrain.dmg` from the [latest release](../../releases/latest) and open it.
+2. Drag **Refrain** onto **Applications**, then open it.
 3. Follow the welcome steps. Everything is optional.
 
 **macOS says it can't verify the app.** Refrain isn't signed with a paid Apple Developer ID, so macOS asks once. Open **System Settings → Privacy & Security**, scroll to the message about Refrain and choose **Open Anyway**. Or run this once in Terminal:
